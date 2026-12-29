@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Image with jQuery</title>
+    <!-- jQuery CDN Link -->
+    <script src="https://code.jquery.com/jquery-4.1.0.slim.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        img {
+            width: 300px;
+            height: 200px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <img id="myImage" src="image.jpg" alt="Picture">
+
+    
+    <button id="changeBtn">change the picture</button>
+
+    <script>
+        $(document).ready(function() {
+           
+            let img1 = "image.jpg";
+            let img2 = "natural.jpg";
+
+           
+            $("#changeBtn").click(function() {
+                let currentSrc = $("#myImage").attr("src");
+
+                if (currentSrc === img1) {
+                    $("#myImage").attr("src", img2);
+                } else {
+                    $("#myImage").attr("src", img1);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
